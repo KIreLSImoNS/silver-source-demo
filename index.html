@@ -16,20 +16,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "ООО «Серебряный Источник»", "description": "Доставка питьевой воды, кулеры и помпы в Ноябрьске.", "telephone": "+7-3496-39-62-39", "address": {"@type": "PostalAddress", "streetAddress": "ул. Магистральная, 113 Г", "addressLocality": "Ноябрьск", "addressRegion": "ЯНАО", "postalCode": "629809", "addressCountry": "RU"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "17:00"}]}</script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brand-home.css">
 </head>
 <body data-page="home">
 <main id="top">
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <h1>Доставка воды в Ноябрьске</h1>
-        <p class="lead">Привозим питьевую воду домой и в офис каждый день.</p>
-        <a class="hero-phone" href="tel:+73496396239">+7 (3496) 39-62-39</a>
+        <h1>Питьевая вода<br>с доставкой по Ноябрьску</h1>
+        <p class="lead">«Серебряный Источник» привозит воду домой и в офис каждый день.</p>
+        <div class="hero-service">
+          <div>
+            <h2>График доставки</h2>
+            <dl class="hero-hours">
+              <div><dt>Будни</dt><dd>9:00–20:00</dd></div>
+              <div><dt>Выходные и праздники</dt><dd>9:00–17:00</dd></div>
+            </dl>
+          </div>
+          <a class="hero-phone" href="tel:+73496396239">+7 (3496) 39-62-39</a>
+        </div>
       </div>
 
       <form class="quick" id="quick" aria-labelledby="quickTitle">
-        <h2 id="quickTitle">Быстрый заказ</h2>
-        <p class="hint">Время доставки согласуем по телефону.</p>
+        <h2 id="quickTitle">Заказать воду</h2>
         <fieldset>
           <legend>Объём</legend>
           <div class="seg" id="qVolume"></div>
@@ -43,10 +52,11 @@
               <button type="button" id="qPlus" aria-label="Больше">+</button>
             </div>
           </div>
-          <p class="hint" id="qPerUnit"></p>
+          <p class="hint" id="qPerUnit">435 ₽ за бутыль · от 2 шт.</p>
         </div>
-        <div class="sum"><small>Без учёта доставки</small><b id="qTotal">0 ₽</b></div>
+        <div class="sum"><small>Вода без учёта доставки</small><b id="qTotal" aria-live="polite">870 ₽</b></div>
         <button class="btn btn-green btn-wide" type="submit">Добавить в заказ</button>
+        <p class="hint order-note">Время доставки согласуем по телефону.</p>
       </form>
     </div>
   </section>
@@ -54,9 +64,8 @@
 
   <section class="catalog">
     <div class="wrap">
-      <div class="sec-head"><h2>Вода</h2></div>
+      <div class="sec-head"><h2>Популярная вода</h2><a href="catalog.html">Весь каталог</a></div>
       <div class="products" id="popular"></div>
-      <div class="more"><a class="btn btn-ghost" href="catalog.html">Кулеры и помпы</a></div>
     </div>
   </section>
 

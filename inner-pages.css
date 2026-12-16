@@ -1,0 +1,87 @@
+.page-hero {
+  background: #102e46;
+  border-bottom: 0;
+  color: #fff;
+  padding-block: clamp(24px, 4vw, 48px);
+}
+
+.page-hero h1 {
+  color: #fff;
+  font-size: clamp(2.1rem, 4vw, 3.75rem);
+  letter-spacing: -.045em;
+}
+
+.page-hero .lead, .page-hero .crumbs { color: #dae7f0; }
+
+.inner-phone, .contact-secondary a, .contact-phone a {
+  color: var(--azure);
+  text-underline-offset: 3px;
+}
+
+#catalog-root .product {
+  border: 1px solid var(--line);
+  padding: clamp(10px, 1.4vw, 16px);
+  border-radius: 10px;
+}
+#catalog-root .product h3 { min-height: 0; font-size: 1rem; line-height: 1.38; }
+#catalog-root .product .price { font-weight: 650; }
+#catalog-root .product p { flex: 0; }
+#catalog-root .product-minimum { font-size: .85rem; }
+#catalog-root .add { min-height: 44px; }
+#catalog-root .buy { flex-wrap: wrap; }
+
+.delivery-conditions { padding-bottom: 26px; }
+.delivery-conditions + section { padding-block: clamp(24px, 4vw, 48px); }
+.delivery-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin: 14px 0 18px;
+}
+.delivery-facts > div { border-top: 1px solid var(--line); padding-block: 10px; }
+.delivery-facts dt { font-weight: 650; }
+.delivery-facts dd { margin: 3px 0 0; color: var(--ink-2); }
+.delivery-actions { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+
+.calc .result {
+  background: var(--paper-2);
+  align-content: start;
+}
+.office-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  border-block: 1px solid var(--line);
+  padding-block: 10px;
+}
+.office-total strong { font-size: clamp(1.4rem, 3vw, 2rem); white-space: nowrap; }
+
+.contact-phone {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 8px;
+}
+.contact-phone a {
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.contact-location {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+  margin-block: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.contact-location address { font-style: normal; }
+
+@media (max-width: 580px) {
+  .delivery-facts { grid-template-columns: minmax(0, 1fr); }
+  #catalog-root .products { gap: 10px; }
+}

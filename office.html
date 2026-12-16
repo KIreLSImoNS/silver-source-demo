@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="inner-pages.css">
 </head>
 <body data-page="office">
 <main id="top">
@@ -29,31 +30,31 @@
     <div class="wrap section-gap">
       <div class="calc" id="calc">
         <div class="panel">
-          <h2>Расчёт</h2>
+          <h2>Рассчитайте запас воды</h2>
           <div class="range-row">
             <label for="oPeople">Сколько человек в офисе <output id="oPeopleOut">10</output></label>
             <input id="oPeople" type="range" min="1" max="100" value="10">
           </div>
           <div class="range-row">
-            <label for="oDays">Рабочих дней в неделю <output id="oDaysOut">5</output></label>
+            <label for="oDays">На сколько рабочих дней <output id="oDaysOut">5</output></label>
             <input id="oDays" type="range" min="1" max="7" value="5">
           </div>
           <p class="hint">Считаем 1,5 литра воды на человека в день. Это ориентир, точный объём подскажет менеджер.</p>
         </div>
         <div class="panel result">
-          <h2>Нужно на неделю</h2>
-          <p class="big"><span id="oBottles">3</span> бут. по 18,9 л</p>
-          <div class="row"><span>Воды всего</span><b id="oLitres">0 л</b></div>
-          <div class="row"><span>Стоимость воды</span><b id="oCost">0 ₽</b></div>
+          <h2 id="oPeriod">Заказ на 5 рабочих дней</h2>
+          <p class="office-total" aria-live="polite">
+            <span><b id="oBottles">4</b> бут. по 18,9 л</span>
+            <strong id="oCost">1 740 ₽</strong>
+          </p>
+          <p class="hint">Расчётная потребность <b id="oLitres">75 л</b>. Стоимость указана за воду.</p>
           <button class="btn btn-green btn-wide" id="oAdd" type="button">Добавить в заказ</button>
         </div>
       </div>
 
       <div class="info-grid">
-        <div class="panel"><h3>Кулер для небольшого офиса</h3><p>Настольный кулер AQUA WELL 36TD греет и охлаждает воду. Он подходит для небольшого штата сотрудников.</p></div>
-        <div class="panel"><h3>Удобное время</h3><p>Время доставки согласует менеджер. Работаем каждый день, в будни до 20:00.</p></div>
+        <div class="panel"><h3>Кулер для небольшого офиса</h3><p>Для небольшого офиса подойдёт <a href="product.html?id=c36">настольный Aqua Well BH-YLR-36TD</a> с нагревом и охлаждением воды.</p></div>
         <div class="panel"><h3>Регулярная доставка</h3><p>В заказе выберите, как часто привозить: каждую неделю, раз в две недели или раз в месяц. Менеджер согласует день и время.</p></div>
-        <div class="panel"><h3>Подскажем объём</h3><p>Если сомневаетесь в расчёте, позвоните: менеджер поможет выбрать количество бутылей.</p></div>
       </div>
     </div>
   </section>

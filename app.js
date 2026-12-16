@@ -299,10 +299,14 @@
   /* ===== карточки товаров ===== */
   function card(p) {
     var title = p.name + (p.vol ? ', ' + p.vol : '');
+    if (page === "catalog" && p.short) {
+      title = p.vol + " · " + p.name;
+      if (p.id === "w19-disposable") title = "18,9 л в одноразовой таре · " + p.name;
+    }
     var details = INFO[p.id] ? '<a class="stretch" href="product.html?id=' + p.id + '">' + title + '</a>' : title;
     var photoNote = p.examplePhoto ? '<small class="photo-note">Фото для примера</small>' : '';
     var photo = p.photo ? '<div class="pic"><img class="photo" src="' + p.photo + '" alt="' + title + '" loading="lazy"></div>' : '';
-    var minimum = p.minimum > 1 ? '<p>От ' + p.minimum + ' шт.</p>' : '';
+    var minimum = p.minimum > 1 ? '<p class="product-minimum">От ' + p.minimum + ' шт.</p>' : '';
     return '<article class="product">' + photo + photoNote + '<h3>' + details + '</h3>' + minimum
       + '<div class="buy"><span class="price">' + money(p.price) + '</span><button class="add" type="button" data-add="' + p.id + '">В заказ</button></div></article>';
   }
@@ -324,7 +328,7 @@
   }
 
   var popular = $("#popular");
-  if (popular) fillCards(popular, QUICK_WATER);
+  if (popular) fillCards(popular, ["w19", "w10", "w5"].map(find));
 
   var catalog = $("#catalog-root");
   if (catalog) {
@@ -359,7 +363,7 @@
       var p = qSel(), n = qQty();
       $("#qQty").min = p.minimum;
       $("#qTotal").textContent = money(p.price * n);
-      $("#qPerUnit").textContent = money(p.price) + " за шт. · от " + p.minimum + " шт.";
+      $("#qPerUnit").textContent = money(p.price) + (p.id === "ncw12" ? " за упаковку" : " за бутыль") + " · от " + p.minimum + " шт.";
     };
     quick.addEventListener("input", qRender);
     $("#qMinus").addEventListener("click", function () { $("#qQty").value = Math.max(qSel().minimum, qQty() - 1); qRender(); });
@@ -378,12 +382,16 @@
     var cRender = function () {
       var people = parseInt($("#oPeople").value, 10), days = parseInt($("#oDays").value, 10);
       var litres = people * KG * days;
-      var bottles = Math.max(find("w19").minimum, Math.ceil(litres / 18.9));
+      var water = find("w19");
+      var bottleLitres = 18.9;
+      var bottles = Math.max(water.minimum, Math.ceil(litres / bottleLitres));
+      var dayLabel = days === 1 ? "рабочий день" : (days <= 4 ? "рабочих дня" : "рабочих дней");
+      $("#oPeriod").textContent = "Заказ на " + days + " " + dayLabel;
       $("#oPeopleOut").textContent = people;
       $("#oDaysOut").textContent = days;
-      $("#oLitres").textContent = Math.round(litres).toLocaleString("ru-RU") + " л";
+      $("#oLitres").textContent = litres.toLocaleString("ru-RU") + " л";
       $("#oBottles").textContent = bottles;
-      $("#oCost").textContent = money(bottles * find("w19").price);
+      $("#oCost").textContent = money(bottles * water.price);
       calc.setAttribute("data-bottles", bottles);
     };
     calc.addEventListener("input", cRender);
