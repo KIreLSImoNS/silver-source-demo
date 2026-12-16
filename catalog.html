@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Каталог. Серебряный источник</title>
+<meta name="description" content="Каталог: питьевая вода, кулеры и помпы для бутыли 19 л. Доставка по Ноябрьску.">
+<meta property="og:title" content="Серебряный источник">
+<meta property="og:description" content="Каталог: питьевая вода, кулеры и помпы для бутыли 19 л. Доставка по Ноябрьску.">
+<meta property="og:type" content="website">
+<script>try{var t=localStorage.getItem("si_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="catalog">
+<main id="top">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="index.html">Главная</a> / Каталог</p>
+      <h1>Каталог</h1>
+      <p class="lead">Вода, помпы, кулеры и обслуживание.</p>
+    </div>
+  </section>
+  <section class="page-body">
+    <div class="wrap">
+      <div class="tabs" role="group" aria-label="Фильтр каталога">
+        <button class="tab" type="button" data-f="all" aria-pressed="true">Всё</button>
+        <button class="tab" type="button" data-f="water" aria-pressed="false">Вода</button>
+        <button class="tab" type="button" data-f="pump" aria-pressed="false">Помпы</button>
+        <button class="tab" type="button" data-f="equip" aria-pressed="false">Кулеры и комплектующие</button>
+        <button class="tab" type="button" data-f="service" aria-pressed="false">Услуги</button>
+      </div>
+      <div id="catalog-root"></div>
+      <p class="catalog-help">Нужна помощь с выбором кулера или помпы? <a href="tel:+73496396239">+7 (3496) 39-62-39</a></p>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
